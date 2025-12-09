@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>사이버펑크 파일 셔틀</title>
+    <style>
+        :root {
+            --bg1: #020617;
+            --bg2: #0b1120;
+            --accent1: #22c55e;
+            --accent2: #06b6d4;
+            --accent3: #a855f7;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #e5e7eb;
+            background:
+              radial-gradient(circle at 0% 0%, rgba(56,189,248,0.12), transparent 60%),
+              radial-gradient(circle at 100% 0%, rgba(236,72,153,0.16), transparent 60%),
+              radial-gradient(circle at 50% 100%, rgba(52,211,153,0.16), transparent 60%),
+              linear-gradient(135deg, #020617, #020617 30%, #111827 70%, #020617);
+            min-height: 100vh;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(10px);
+            padding: 14px 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.9);
+        }
+        header .title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #22c55e, #06b6d4, #a855f7);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        header .user {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        header .user span {
+            color: #cbd5f5;
+        }
+        header a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+        }
+        header a:hover {
+            color: #f9fafb;
+            border-color: #e5e7eb;
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        main {
+            padding: 24px 26px 40px;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.3fr;
+            gap: 18px;
+        }
+
+        .panel {
+            background: radial-gradient(circle at top, rgba(56,189,248,0.15), rgba(15,23,42,0.98));
+            border-radius: 18px;
+            padding: 18px 18px 20px;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            box-shadow:
+              0 0 25px rgba(56, 189, 248, 0.18),
+              0 0 45px rgba(129, 140, 248, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            border: 1px solid transparent;
+            background: linear-gradient(120deg,
+                rgba(34,197,94,0.6),
+                rgba(6,182,212,0.45),
+                rgba(168,85,247,0.6)
+            ) border-box;
+            mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        h2 {
+            font-size: 16px;
+            margin: 0 0 6px 0;
+            letter-spacing: 0.8px;
+        }
+        .sub-text {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 16px;
+        }
+
+        .upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input[type="file"] {
+            font-size: 13px;
+            color: #e5e7eb;
+        }
+        input[type="file"]::file-selector-button {
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(90deg, #22c55e, #06b6d4);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        input[type="file"]::file-selector-button:hover {
+            opacity: 0.95;
+        }
+
+        button {
+            align-self: flex-start;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, #6366f1, #ec4899);
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 0 18px rgba(236, 72, 153, 0.7);
+        }
+        button:hover {
+            opacity: 0.96;
+        }
+
+        .file-list {
+            max-height: 420px;
+            overflow-y: auto;
+        }
+
+        .file-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(55, 65, 81, 0.9);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        .file-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+        }
+        .file-item a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.7);
+            background: rgba(15, 23, 42, 0.8);
+        }
+        .file-item a:hover {
+            background: rgba(56, 189, 248, 0.15);
+        }
+        .empty {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        .scan-lines {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                rgba(15, 23, 42, 0.5),
+                rgba(15, 23, 42, 0.5) 1px,
+                rgba(15, 23, 42, 0.2) 2px
+            );
+            mix-blend-mode: soft-light;
+            opacity: 0.4;
+        }
+
+        .footer-note {
+            margin-top: 18px;
+            font-size: 11px;
+            color: #6b7280;
+            text-align: right;
+        }
+
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="scan-lines"></div>
+
+<header>
+    <div class="title">CYBER FILE SHUTTLE</div>
+    <div class="user">
+        <span>{{ display_name }}님 접속 중</span>
+        <a href="{{ url_for('logout') }}">로그아웃</a>
+    </div>
+</header>
+
+<main>
+    <div class="grid">
+        <section class="panel">
+            <h2>파일 업로드</h2>
+            <div class="sub-text">
+                공유하고 싶은 파일을 업로드하세요. 친구들끼리만 보는 비밀 셔틀입니다.
+            </div>
+            <form class="upload-form" action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" required>
+                <button type="submit">업로드</button>
+            </form>
+            <div class="footer-note">
+                * 대용량, 민감한 파일 올리기 전에 한 번 더 생각하자.
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>업로드된 파일 목록</h2>
+            <div class="sub-text">
+                클릭하면 바로 다운로드됩니다.
+            </div>
+            <div class="file-list">
+                {% if files %}
+                    {% for f in files %}
+                        <div class="file-item">
+                            <span class="file-name">{{ f }}</span>
+                            <a href="{{ url_for('download_file', filename=f) }}">다운로드</a>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty">아직 업로드된 파일이 없습니다.</div>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

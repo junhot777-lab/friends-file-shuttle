@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>환영합니다</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at top, #14b8a6, #1e1b4b, #020617);
+            color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: rgba(15, 23, 42, 0.92);
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(129, 140, 248, 0.7);
+            text-align: center;
+            border: 1px solid rgba(94, 234, 212, 0.6);
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+        .sub {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 26px;
+        }
+        a.button {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 999px;
+            text-decoration: none;
+            background: linear-gradient(90deg, #6366f1, #ec4899);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.7);
+        }
+        a.button:hover {
+            opacity: 0.95;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>{{ display_name }}님 환영합니다</h1>
+    <div class="sub">
+        친구 전용 비밀 파일 셔틀로 이동할 수 있습니다.
+    </div>
+    <a class="button" href="{{ url_for('shuttle') }}">파일 셔틀로 이동</a>
+</div>
+</body>
+</html>
